@@ -40,7 +40,10 @@ takes `k=2`: two occurrences, counting the onset itself.
 
 **B and D are rejected on comparability, independent of their metrics.**
 Quarterly mosaics do not exist before 2025, so a rule admitting quarterly
-witnesses is strictly stricter for 2018–2024 than for later years. Users compare
+witnesses is strictly stricter for 2018–2024 than for later years. (2024 quarters
+were later run for the `t_prov,quarterly` calibration and kept on `gs://amw-dev/`
+unpublished — see "Where the 2024 quarters live". They do not reach 2018–2023, so
+the rejection stands.) Users compare
 across time, and a rule that changes character mid-series makes those comparisons
 invalid. Their counts are retained under "Cumulative detections under each
 recipe" for the record, and the review of what B adds over A is reported there.
@@ -1328,6 +1331,19 @@ needs the 2026 annual. 2024 is the most recent year that closes — under `k=2,
 window=2` an onset year needs a witness in itself or the next, and both the 2024
 and 2025 annuals are in hand — so the 2024 quarters were run to turn that ceiling
 into a survival rate.
+
+**Where the 2024 quarters live.** They were run for this calibration only and
+**never published**: the data store of record carries annual periods 2018–2024
+and quarters Q125 onward, so nothing in `amw-published` or on Source Cooperative
+contains a 2024 quarter. The model outputs survive on `gs://amw-dev/` under
+`outputs/48px_v4.10b-18d-20g-21a-22bc-ensemble/`, in the working-tree layout
+`core/persistence.py` expects — raw, postprocessed at both threshold regimes, and
+the Andes supplemental — so the measurements below are reproducible without
+re-running inference. Note they are named by date span
+(`..._2024-01-01_2024-03-31_...`), not by quarter tag, so a search for `Q124`
+finds nothing. This supersedes "Quarterly mosaics do not exist before 2025" under
+"The four recipes" above: that remains the argument against recipes B and D,
+which turns on 2018–2023 having no quarters at all, and is unaffected.
 
 Construction, mirroring what `persistence.py` does at the edge of year Y: every
 annual through Y is a frame, Y itself as a *witness* rather than a published
