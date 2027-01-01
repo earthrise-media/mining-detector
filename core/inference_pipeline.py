@@ -93,6 +93,12 @@ if __name__ == '__main__':
     parser.add_argument("--image_cache_dir", type=str,
                         default=data_defaults.image_cache_dir,
                         help="Optional directory to save/reload image rasters")
+    parser.add_argument("--native_scale_fetch", type=str,
+                        default=data_defaults.native_scale_fetch,
+                        choices=["off", "60m", "all"],
+                        help="Fetch coarse Sentinel-2 bands on their native "
+                             "grid instead of the tile's 10 m grid. Changes "
+                             "pixel values; 'off' reproduces published runs")
 
 
     # InferenceConfig args

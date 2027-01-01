@@ -99,6 +99,12 @@ if __name__ == "__main__":
     parser.add_argument("--max_workers", type=int,
                         default=data_defaults.max_workers,
                         help="Maximum concurrent GEE requests")
+    parser.add_argument("--native_scale_fetch", type=str,
+                        default=data_defaults.native_scale_fetch,
+                        choices=["off", "60m", "all"],
+                        help="Fetch coarse Sentinel-2 bands on their native "
+                             "grid instead of the tile's 10 m grid. Changes "
+                             "pixel values; 'off' reproduces published runs")
 
     args = parser.parse_args()
 
