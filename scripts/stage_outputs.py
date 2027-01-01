@@ -413,7 +413,7 @@ def restore(inbox: Path, periods: Sequence[str], dry_run: bool,
     found = inbox_model(inbox)
     if found and found != MODEL:
         raise SystemExit(
-            f"the pulled bucket was written by {found!r}, but this tree is "
+            f"the fetched bucket was written by {found!r}, but this tree is "
             f"configured for {MODEL!r}.\n"
             f"  Published paths carry no model version, so nothing downstream "
             f"would notice the mix.\n"
@@ -780,9 +780,10 @@ def main() -> None:
     ap.add_argument("--periods", nargs="+", default=ALL_CURRENT_PERIODS)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--restore", type=Path, metavar="INBOX",
-                    help=("Restore working-tree files from a pulled copy of the "
+                    help=("Restore working-tree files from a fetched copy of the "
                           "record bucket, reversing the publish rename. Reports "
-                          "what the bucket was missing. See `pipeline.py pull`."))
+                          "what the bucket was missing. See "
+                          "`pipeline.py restore-data-tree`."))
     ap.add_argument("--verify", choices=sorted(TREES),
                     help="Check every file in a staging tree reached its bucket. "
                          "Lists the bucket, so it needs credentials.")

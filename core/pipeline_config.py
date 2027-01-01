@@ -109,8 +109,9 @@ RECORD = "gs://amw-published"
 BACKUP = "gs://amw-dev/published"
 COOP = "s3://earthgenome/amazon-mining-watch"
 
-#: Where `pipeline.py pull` lands the record bucket before the publish rename is
-#: reversed into the working tree. Transient and gitignored; kept outside
-#: data/outputs so a half-finished pull cannot be mistaken for pipeline output.
+#: Where `pipeline.py restore-data-tree` lands the record bucket before the
+#: publish rename is reversed into the working tree. Transient and gitignored;
+#: kept outside data/outputs so a half-finished restore cannot be mistaken for
+#: pipeline output.
 INBOX = REPO / "data/restore_inbox"
 SOURCE_COOP = REPO / "data/staging_source-coop"

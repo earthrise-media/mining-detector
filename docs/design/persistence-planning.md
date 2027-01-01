@@ -1606,7 +1606,7 @@ Implementation phase (to do):
 - [x] **`t_prov,annual`** — moot: the provisional edge is published as quarters, so no annual layer is published provisionally. Only `t_prov,quarterly` is reached.
 - [x] **Calibrate `t_prov,mask`** — done 2026-08-18: **0**, no tightening. F1 peaks there and logits separate confirmed from rejected too weakly for a cutoff to act on; see above.
 - [x] **Decide whether to save upsampled/smoothed logits** rather than raw `log_odds` — done 2026-08-18: stored smoothed, so a provisional mask is a true re-threshold. Archive migrated by `scripts/convert_logits_to_smoothed.py` (115,749 tiles, 16 differing by 1-3 px).
-- [x] **A `pull` stage: fetch prior periods back to the VM** — done 2026-10-02, second
+- [x] **A `restore-data-tree` stage: fetch prior periods back to the VM** — done 2026-10-02, second
       in `ORDER` and human-run like the other transfers. Three emitted `gcloud storage`
       commands: the mask tree syncs verbatim, the detection folders land in a gitignored
       inbox under their published names, and `stage_outputs.py --restore` reverses the

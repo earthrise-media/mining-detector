@@ -67,7 +67,7 @@ same sequence of commands as a bulk rewrite — with one more tag in the period 
 ```
 python ../scripts/pipeline.py --list                    # stage order, and who runs each
 python ../scripts/pipeline.py review-config            # stage 0: the period list
-python ../scripts/pipeline.py pull                      # stage 0b: fill an empty tree
+python ../scripts/pipeline.py restore-data-tree         # stage 0b: fill an empty tree
 python ../scripts/pipeline.py <stage> --periods Q226    # work on one period
 python ../scripts/pipeline.py <stage> --all --dry-run   # show what a rebuild would do
 ```
@@ -116,7 +116,7 @@ python ../scripts/pipeline.py review-config
 
 # 0b. on a machine that does not already hold the prior periods, restore them
 #     from the record bucket. Skip it if data/outputs/ is already populated.
-python ../scripts/pipeline.py pull
+python ../scripts/pipeline.py restore-data-tree
 
 # 1. patch detections. Long VM job; launch under tmux and watch.
 python ../scripts/pipeline.py inference --all
@@ -139,8 +139,8 @@ python ../scripts/pipeline.py publish --all
 
 Every whole-history stage — `persist-detections`, `persist-masks`, `stage`,
 `manifest` — recomputes from the full period stack, so a refresh on a fresh VM
-needs everything before it. `pull` prints the three commands that fetch it from
-`gs://amw-published`, the store of record, and runs nothing itself.
+needs everything before it. `restore-data-tree` prints the three commands that
+fetch it from `gs://amw-published`, the store of record, and runs nothing itself.
 
 The masks sync verbatim into `data/outputs/sam2/`. The detection folders cannot:
 `stage` renamed them to consumer names on the way out, so they land in a

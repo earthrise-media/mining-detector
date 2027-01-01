@@ -46,18 +46,18 @@ from pipeline_config import (ALL_CURRENT_PERIODS, ANDES_RAW_TAG, ANDES_TAG,
 LOOSE_TAG = postprocess_tag(*LOOSE)
 STRINGENT_TAG = postprocess_tag(*STRINGENT)
 
-HUMAN = {"review-config", "pull", "inference", "mask-annual",
+HUMAN = {"review-config", "restore-data-tree", "inference", "mask-annual",
          "mask-quarterly", "publish"}
 
 #: These work from the whole history rather than from the periods named on the
 #: command line, so they read ALL_CURRENT_PERIODS. Passing one period would make
 #: persistence compute onset with nothing to corroborate against, and would have
-#: pull restore a tree too thin to run.
-WHOLE_HISTORY = {"review-config", "pull", "persist-detections", "persist-masks",
-                 "stage", "manifest", "publish"}
+#: restore-data-tree fill a tree too thin to run.
+WHOLE_HISTORY = {"review-config", "restore-data-tree", "persist-detections",
+                 "persist-masks", "stage", "manifest", "publish"}
 
-ORDER = ["review-config", "pull", "inference", "concat", "filter",
-         "postprocess", "persist-detections",
+ORDER = ["review-config", "restore-data-tree", "inference", "concat",
+         "filter", "postprocess", "persist-detections",
          "mask-annual", "mask-quarterly", "cog", "persist-masks", "stage",
          "manifest", "publish"]
 
@@ -127,7 +127,7 @@ def cmds_review_config(periods: Sequence[str]) -> List[str]:
     ]
 
 
-def cmds_pull(periods: Sequence[str]) -> List[str]:
+def cmds_restore_data_tree(periods: Sequence[str]) -> List[str]:
     """Stage 0b: fill the working tree from the record bucket.
 
     A refresh on a fresh VM starts with an empty data/outputs/, and the
@@ -352,7 +352,8 @@ def cmds_publish(periods: Sequence[str]) -> List[str]:
     ]
 
 
-EMITTERS = {"review-config": cmds_review_config, "pull": cmds_pull,
+EMITTERS = {"review-config": cmds_review_config,
+            "restore-data-tree": cmds_restore_data_tree,
             "inference": cmds_inference, "mask-annual": cmds_mask_annual,
             "mask-quarterly": cmds_mask_quarterly, "publish": cmds_publish}
 

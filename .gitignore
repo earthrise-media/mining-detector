@@ -49,8 +49,8 @@ scripts/boundaries/diffs/
 # scripts/templates/ -- edit those, not the staged copies.
 data/staging_gs/
 data/staging_source-coop/
-# Transient landing area for `pipeline.py pull`; reversed into the working
-# tree by stage_outputs.py --restore, then safe to delete.
+# Transient landing area for `pipeline.py restore-data-tree`; reversed into the
+# working tree by stage_outputs.py --restore, then safe to delete.
 data/restore_inbox/
 data/outputs/rasters
 data/outputs/cumulative_detections
