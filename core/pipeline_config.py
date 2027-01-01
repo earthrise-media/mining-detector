@@ -40,7 +40,7 @@ MODEL = "48px_v4.10b-18d-20g-21a-22bc-ensemble"
 #: `--periods`, because they recompute from the whole history; a period absent
 #: from the list is invisible to them, so `pipeline.py` refuses one.
 ALL_CURRENT_PERIODS: List[str] = [
-    "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025",
+    "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026",
     "Q125", "Q225", "Q325", "Q425",
     "Q126", "Q226", "Q326", "Q426"
 ]
